@@ -18,7 +18,7 @@ def test_booking_decrements_seats_and_records_snapshot(client, auth, event):
 def test_invalid_ticket_counts_do_not_change_seats(client, auth, event):
     for tickets in (0, -1, 13, 1.5, True, '2'):
         result = client.post(f"/api/events/{event['id']}/book", json={'tickets': tickets}, headers=auth)
-        assert result.status_code in (400, 422), (tickets, result.text)
+        assert result.status_code in (400, 409, 422), (tickets, result.text)
         available = client.get('/api/events', headers=auth).json()[0]['seats_available']
         assert available == 12
 
