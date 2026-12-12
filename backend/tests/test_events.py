@@ -74,3 +74,10 @@ def test_event_cannot_be_deleted_if_booked(client, admin_auth, auth, event):
     assert client.post(f"/api/events/{event['id']}/book", json={'tickets': 1}, headers=auth).status_code == 201
     result = client.delete(f"/api/events/{event['id']}", headers=admin_auth)
     assert result.status_code == 409
+
+
+def test_event_code_is_unique_even_with_different_letter_case(client, admin_auth, event, event_data):
+    """Event codes are identifiers; accidental case differences should not duplicate them."""
+    duplicated = {**event_data, 'event_code': 'music-001', 'name': 'Another Music Fest'}
+    result = client.post('/api/events', json=duplicated, headers=admin_auth)
+    assert result.status_code == 409
