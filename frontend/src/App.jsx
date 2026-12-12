@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3,
-  Compass, CreditCard, Filter, Flame, LayoutDashboard, LogOut, MapPin,
+  ArrowRight, CalendarDays, CheckCircle2, ChevronDown,
+  Compass, Filter, Flame, LayoutDashboard, LogOut, MapPin,
   Menu, Minus, Plus, Search, ShieldCheck, SlidersHorizontal,
-  Sparkles, Ticket, Trash2, Users, X, Zap, Edit3, Heart, CalendarPlus,
-  Music2, Trophy, Drama, Mic2, Star, AlertCircle, RefreshCcw,
+  Sparkles, Ticket, Trash2, X, Zap, Edit3,
+  Star, AlertCircle, RefreshCcw,
 } from 'lucide-react'
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 const CATEGORIES = ['all', 'concert', 'conference', 'sports', 'theatre']
 const THEMES = {
   concert: { color: '#b78aff', gradient: 'linear-gradient(135deg, #5136a4 0%, #8855c6 54%, #e78abd 100%)', mark: '♫', label: 'LIVE MUSIC' },
@@ -28,7 +29,7 @@ const toLocalInput = iso => {
 }
 
 async function api(path, token, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },
   })

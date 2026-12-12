@@ -6,7 +6,7 @@ records share one database transaction.
 """
 import os
 from contextlib import asynccontextmanager
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
@@ -143,7 +143,7 @@ def search_events(
 
 def parse_date(value: str) -> datetime:
     try:
-        return datetime.combine(__import__('datetime').date.fromisoformat(value), time.min)
+        return datetime.combine(date.fromisoformat(value), time.min)
     except ValueError:
         raise HTTPException(status_code=422, detail='Dates must use YYYY-MM-DD.') from None
 

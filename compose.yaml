@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set a unique JWT_SECRET environment variable before running}
+      FRONTEND_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - '8000:8000'
+    volumes:
+      - ticketly_data:/srv/data
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - '5173:5173'
+    depends_on:
+      - backend
+
+volumes:
+  ticketly_data:

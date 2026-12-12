@@ -1,0 +1,18 @@
+..................................                                       [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+app/__init__.py           0      0   100%
+app/create_admin.py      20     20     0%   5-30
+app/database.py          22      2    91%   31-32
+app/main.py             169      5    97%   71, 102, 177, 268-269
+app/models.py            38      0   100%
+app/schemas.py          100      4    96%   24, 67, 94, 97
+app/security.py          49      4    92%   34, 37-38, 57
+app/seed_demo.py         20     20     0%   2-43
+---------------------------------------------------
+TOTAL                   418     55    87%
+Coverage XML written to file ../docs/coverage.xml
+34 passed in 7.91s
