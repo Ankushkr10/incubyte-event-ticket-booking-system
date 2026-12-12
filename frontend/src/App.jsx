@@ -132,7 +132,7 @@ function EventCard({ event, onBook, admin, onEdit, onSeats, onDelete }) {
   const sold = event.seats_available <= 0
   const disabled = sold || isStarted(event.date_time)
   return <article className="event-card">
-    <div className="poster-container"><EventPoster event/>{sold && <div className="sold-label">SOLD OUT</div>}</div>
+    <div className="poster-container"><EventPoster event={event}/>{sold && <div className="sold-label">SOLD OUT</div>}</div>
     <div className="event-body">
       <div className="card-meta"><span className="category-pill">{event.category}</span><span className="card-id">#{event.event_code}</span></div>
       <h3>{event.name}</h3>
