@@ -228,19 +228,23 @@ The repository begins with a *real tests-first red commit* containing acceptance
 
 ## Screenshots
 
-**Required before submission:** Launch the actual React application and save authentic screenshots in `docs/screenshots/`. The image references below become visible after screenshots are captured.
+### Login Page
+![Login](docs/screenshots/01-sign-in.png)
 
-<!-- Replace these placeholders by actual image references only after capturing the live application. -->
+### Events Dashboard
+![Dashboard](docs/screenshots/02-discover.png)
 
-| Screenshot | File to capture |
-| --- | --- |
-| Login / registration | `docs/screenshots/01-sign-in.png` |
-| Explore upcoming events | `docs/screenshots/02-discover.png` |
-| Book tickets dialog | `docs/screenshots/03-book-tickets.png` |
-| My bookings page | `docs/screenshots/04-my-bookings.png` |
-| Admin event management | `docs/screenshots/05-admin-events.png` |
+### Ticket Booking
+![Booking](docs/screenshots/03-book-tickets.png)
 
-After capturing, you can embed them with standard Markdown, for example `![Explore events](docs/screenshots/02-discover.png)`.
+### My Bookings
+![My Bookings](docs/screenshots/04-my-bookings.png)
+
+### Admin Dashboard
+![Admin](docs/screenshots/05-admin-events.png)
+
+### Cancelled Booking
+![Cancelled](docs/screenshots/06-cancelled-booking.png)
 
 ## My AI Usage
 
