@@ -61,11 +61,11 @@ class EventFields(BaseModel):
 
     @field_validator('event_code', 'name', 'venue', 'category')
     @classmethod
-    def reject_whitespace(cls, value: str) -> str:
+    def reject_whitespace(cls, value: str, info) -> str:
         value = value.strip()
         if len(value) < 2:
             raise ValueError('Field must have at least two non-whitespace characters.')
-        return value
+        return value.upper() if info.field_name == 'event_code' else value
 
 
 class EventCreate(EventFields):
@@ -89,13 +89,13 @@ class EventUpdate(BaseModel):
 
     @field_validator('event_code', 'name', 'venue', 'category')
     @classmethod
-    def reject_whitespace(cls, value: str | None) -> str | None:
+    def reject_whitespace(cls, value: str | None, info) -> str | None:
         if value is None:
             return None
         value = value.strip()
         if len(value) < 2:
             raise ValueError('Field must have at least two non-whitespace characters.')
-        return value
+        return value.upper() if info.field_name == 'event_code' else value
 
 
 class EventOut(BaseModel):
